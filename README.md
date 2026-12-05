@@ -36,7 +36,7 @@ MicroBlaze와 AXI 커스텀 IP 실습은 [Verilog-HDL](https://github.com/Gigwan
 
 ![RV32I + APB 스케매틱](SystemVerilogHDL/RV32I_MultiCycle_APB/images/apb_schematic.png)
 
-- **RV32I Multi-Cycle CPU + APB** — 100 MHz에서 positive slack(WNS +1.676 ns) 달성,
+- **RV32I Multi-Cycle CPU + APB** — 100 MHz에서 positive slack 달성(팀 최종본 WNS +0.171 ns, AI 검증 수정본 +1.676 ns),
   누적합(0~10 → 55) 프로그램 정상 동작, AI 에이전트 검증으로 결함 8건 수정(엣지 케이스 14/15 PASS)
 - **FIFO UVM** — 레퍼런스 모델 기반 scoreboard로 DUT의 리셋 시 `empty` 초기값 버그 발견·수정
 - **UART + Stopwatch** — 테스트벤치에서 `#delay`와 `@(posedge clk)`가 같은 시각에 겹쳐 생기는
