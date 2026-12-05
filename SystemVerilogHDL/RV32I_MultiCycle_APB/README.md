@@ -5,7 +5,7 @@ Basys-3 보드에서 동작을 확인한 4인 팀 프로젝트입니다. (2026.0
 
 | 담당 | 내용 |
 |---|---|
-| 이기광 | **CPU 구조 & 명령어**, APB 연결, AI 검증 및 결함 수정 |
+| 이기광 | **CPU 구조 & 명령어**, APB 연결 참여, AI 검증 및 결함 수정 |
 | 홍세헌 | APB 프로토콜 |
 | 정용호 | 파형 기반 CPU 동작 검증 |
 | 한대규 | CPU R/I-type UVM 검증 |
@@ -23,9 +23,9 @@ Basys-3 보드에서 동작을 확인한 4인 팀 프로젝트입니다. (2026.0
 | 처리 방식 | Multi-cycle (FETCH → DECODE → EXECUTE → MEM → WB) |
 | 레지스터 파일 | 32-bit × 32 |
 | 메모리 | Harvard 구조 (instruction ROM / APB 위의 data RAM) |
-| 클럭 | 100 MHz, WNS +1.676 ns |
+| 클럭 | 100 MHz, WNS +0.171 ns (팀 최종본), +1.676 ns (AI 검증 수정본) |
 
-싱글사이클 구조에서 타이밍 위반(10.31 ns)이 발생해 멀티사이클로 전환했습니다.
+싱글사이클 CPU 다음 과제로 멀티사이클 구조를 설계했습니다. 싱글사이클에서 100 MHz 기준으로 생기던 타이밍 위반(경로 지연 10.31 ns)은 멀티사이클 구조에서 해소됐습니다.
 
 ![CPU 구조](images/cpu_architecture.png)
 
@@ -76,7 +76,7 @@ rv32i_cpu ──▶ APB Requester ──PSEL0..6──▶ BRAM (0x1000_0000)
 - RV32I·APB 명세와 설계 문서를 지식으로 주고, 채점 기준(모듈화 / ISA 준수 / FSM / APB / 타이밍·엣지 케이스)을 고정해 평가
 - 엣지 케이스 E1~E15 (x0 쓰기, 부호/0 확장 load, SRA/shamt 마스킹, 미할당 주소, 리셋 중 동작, 느린 슬레이브 등)
 - 결함 8건 수정 → 점수 50 → 58 → **81**, 엣지 케이스 **14/15 PASS**
-- Verilator 회귀: 시스템 18 PASS, 유닛 12 PASS, APB wait-state 3 PASS
+- Verilator 회귀: 시스템 18 PASS (수정 전 8 PASS 10 FAIL), 유닛 12 PASS, APB wait-state 3 PASS
 
 ![AI 검증 점수](images/ai_verification_score.png)
 
@@ -84,5 +84,5 @@ rv32i_cpu ──▶ APB Requester ──PSEL0..6──▶ BRAM (0x1000_0000)
 
 ## 고찰
 
-- Critical path(`PC → ROM → decode → ALU → register file`) 최적화가 부족해 setup slack margin이 1.7%에 그침
+- Critical path(`PC → ROM → decode → ALU → register file`) 최적화가 부족해 팀 최종본의 setup slack이 0.171 ns로 주기의 1.7%에 그침
 - 코너 케이스가 많아 효율적인 cross coverage 설계가 중요함을 확인
