@@ -10,7 +10,7 @@ MicroBlaze와 AXI 커스텀 IP 실습은 [Verilog-HDL](https://github.com/Gigwan
 | 언어 | Verilog HDL, SystemVerilog |
 | 보드 | Digilent Basys-3 (XC7A35T, 100 MHz) |
 | 합성 / 시뮬레이션 | Vivado (xsim) |
-| 검증 | Synopsys VCS + Verdi, UVM 1.2, Verilator |
+| 검증 | Synopsys VCS + Verdi, UVM 1.2 |
 
 ---
 
